@@ -25,7 +25,7 @@ The team decided to use this data store as it is:
 - Fast
 
 ## Serverless functions
-A framework called Serverless is used in this project as it allows easy deployment of AWS Lambda functions by configuring a so called `serverless.yml` file. This file contains the database privileges, staging information, variable parameters (e. g. TABLE_NAME) and references to secrets (in AWS System Manager > Parameter Store > secure string; see `ssm:GH_TOKEN` in `serverless.yml`).
+A framework called [Serverless](https://www.serverless.com/) is used in this project as it allows easy deployment of AWS Lambda functions by configuring a so called `serverless.yml` file. This file contains the database privileges, staging information, variable parameters (e. g. TABLE_NAME) and references to secrets (in AWS System Manager > Parameter Store > secure string; see `ssm:GH_TOKEN` in `serverless.yml`).
 
 There are two lambda functions:
 - One cron job for fetching the GitHub view data every day at a specific time into the DynamoDB instance.<br> However, the current day is not saved as the data can change during the day. Only the view data of yesterday and before is stored.
