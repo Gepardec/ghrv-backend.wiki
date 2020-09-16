@@ -31,7 +31,7 @@ The team decided to use this data store as it is:
 A framework called [Serverless](https://www.serverless.com/) is used in this project as it allows easy deployment of AWS Lambda functions by configuring a so called `serverless.yml` file. This file contains the database privileges, staging information, variable parameters (e. g. TABLE_NAME) and references to secrets.
 
 There are two lambda functions:
-- One cron job for persisting the GitHub view data every day at a specific time into the DynamoDB instance.<br> However, the current day is not saved as the data can change during the day. Only the view data of yesterday and before is stored.<br>This function makes use of a personal access token (see [here](#sec_secrets)).
+- One cron job for persisting the GitHub view data every day at a specific time into the DynamoDB instance.<br> However, the current day is not saved as the data can change during the day. Only the view data of yesterday and before is stored.<br>This function makes use of a personal access token (see [here](#sec_secrets)). Also, this Lambda function can only be called by AWS, since it is not assigned to an API Gateway, hence has no URL.
 - One Node.js/Express.js REST API that is configured to be a single proxy lambda function.
 
 # Release management
