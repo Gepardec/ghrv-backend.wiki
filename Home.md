@@ -59,5 +59,7 @@ After the generation, you should copy and store the value of the token somewhere
 
 In the `serverless.yml` file the parameter is referenced with `${ssm:/GH_TOKEN~true}`. The true flag tells the serverless framework to decrypt the value to make use of it for the REST API.
 
+Furthermore, to make the Travis build work, you must provide `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` under Travis secrets.
+
 # Final notes
 Since there are two stages (prod, develop) on AWS, there are two cron jobs running that fill the prod table (stat) and the develop table (stat-develop) with data each respectively.
